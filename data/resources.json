@@ -1,0 +1,36 @@
+[
+  {
+    "id": "demo-gk-practice-notes-2026",
+    "title": "DEMO RESOURCE: General Awareness & Quantitative Practice Checklist for Aspirants",
+    "category": "resources",
+    "categoryLabel": "Resources",
+    "subCategory": "Practice Sets",
+    "templateType": "article",
+    "isDemo": true,
+    "featured": false,
+    "importantUpdate": false,
+    "trending": false,
+    "state": "All India",
+    "department": "INSARFO Study Library",
+    "qualification": ["10th Pass", "12th Pass", "Graduate"],
+    "status": "Active",
+    "publishedDate": "2026-11-19",
+    "lastUpdatedDate": "2026-11-19",
+    "lastVerifiedDate": "2026-11-19",
+    "readTime": "4 min guide",
+    "shortDescription": "Sample study resource entry organized under Practice Sets and Study Materials.",
+    "detailedInformation": "Provides a disciplined revision framework combining topic-wise notes, timed practice sets, and error-log tracking.",
+    "sections": [
+      {
+        "heading": "Topic-Wise Revision & Error Log",
+        "content": "Record every question missed during practice tests along with the underlying concept so weak areas receive targeted revision before exam day.",
+        "bullets": [
+          "Revise high-weightage fundamentals weekly.",
+          "Analyze accuracy and time per question after every practice set."
+        ]
+      }
+    ],
+    "sourceName": "INSARFO Study Library (Demo)",
+    "tags": ["resources", "practice sets", "study material", "10th pass", "12th pass", "graduate", "demo"]
+  }
+]
