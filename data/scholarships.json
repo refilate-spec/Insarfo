@@ -1,0 +1,47 @@
+[
+  {
+    "id": "demo-nsp-merit-scholarship-2026",
+    "title": "DEMO DATA: Post-Matric & Merit-Cum-Means Student Scholarship Portal Guide",
+    "category": "scholarships",
+    "categoryLabel": "Scholarships",
+    "subCategory": "Scholarships",
+    "templateType": "quick-info",
+    "isDemo": true,
+    "featured": false,
+    "importantUpdate": true,
+    "trending": false,
+    "state": "All India",
+    "department": "Student Welfare Division (Demo)",
+    "qualification": ["12th Pass", "Graduate", "Diploma", "ITI"],
+    "status": "Application Open",
+    "publishedDate": "2026-11-25",
+    "lastUpdatedDate": "2026-11-25",
+    "lastVerifiedDate": "2026-11-25",
+    "lastDate": "2026-12-31",
+    "shortDescription": "Sample scholarship entry covering post-matric students across 12th, ITI, Diploma, and Graduate levels.",
+    "detailedInformation": "Helps students review eligibility prerequisites such as institutional verification and bank account seeding before applying.",
+    "importantDates": {
+      "Application Last Date": "31 Dec 2026 (Demo)"
+    },
+    "eligibility": {
+      "Academic Level": "12th Pass, ITI, Diploma, or Undergraduate students",
+      "Income Criteria": "As prescribed under respective scheme guidelines"
+    },
+    "requiredDocuments": [
+      "Previous Class Marksheet",
+      "Income & Caste Certificate (if applicable)",
+      "Bonafide Certificate from Institution",
+      "Bank Passbook / Aadhaar-seeded account details"
+    ],
+    "howToApply": [
+      "Complete OTR (One Time Registration) and verify details carefully before final submission."
+    ],
+    "importantLinks": [
+      { "label": "Scholarship Portal Guidelines (Demo Placeholder)", "url": "#", "isDemo": true }
+    ],
+    "sourceName": "INSARFO Demo Dataset",
+    "officialSourceUrl": "#",
+    "accuracyNotes": "Demo sample data.",
+    "tags": ["scholarship", "12th pass", "graduate", "diploma", "iti", "demo"]
+  }
+]
