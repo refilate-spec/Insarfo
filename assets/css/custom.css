@@ -1,0 +1,87 @@
+/* INSARFO Custom CSS — Supplemental utilities for scrollbars, animations, and print/prose ergonomics */
+
+/* Hide horizontal scrollbars on sticky category nav while preserving touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle custom vertical scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Long-form Article Typography */
+.insarfo-prose h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+  scroll-margin-top: 4.5rem;
+}
+.insarfo-prose h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin-top: 1.15rem;
+  margin-bottom: 0.45rem;
+  scroll-margin-top: 4.5rem;
+}
+.insarfo-prose p {
+  margin-bottom: 0.9rem;
+  line-height: 1.72;
+}
+.insarfo-prose ul,
+.insarfo-prose ol {
+  margin-bottom: 1rem;
+  padding-left: 1.35rem;
+}
+.insarfo-prose ul {
+  list-style-type: disc;
+}
+.insarfo-prose ol {
+  list-style-type: decimal;
+}
+.insarfo-prose li {
+  margin-bottom: 0.35rem;
+  line-height: 1.65;
+}
+
+/* Toast entrance animation */
+@keyframes slideInToast {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.toast-enter {
+  animation: slideInToast 0.2s ease-out forwards;
+}
+
+/* Print optimization for Quick Info Sheets */
+@media print {
+  header, nav, footer, #post-share-bar, aside, #back-to-top-btn, [id^="ags-ad-"] {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
