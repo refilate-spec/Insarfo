@@ -1,0 +1,36 @@
+[
+  {
+    "id": "demo-ctet-answer-key-2026",
+    "title": "DEMO DATA: Teacher Eligibility Test Provisional Answer Key & Objection Window",
+    "category": "answer-keys",
+    "categoryLabel": "Answer Keys",
+    "subCategory": "Answer Keys",
+    "templateType": "quick-info",
+    "isDemo": true,
+    "featured": false,
+    "importantUpdate": false,
+    "trending": false,
+    "state": "All India",
+    "department": "National Testing & Certification Body (Demo)",
+    "qualification": ["Graduate", "12th Pass"],
+    "status": "Result Declared",
+    "publishedDate": "2026-11-26",
+    "lastUpdatedDate": "2026-11-27",
+    "lastVerifiedDate": "2026-11-27",
+    "shortDescription": "Sample answer key notification detailing response sheet matching and challenge steps.",
+    "detailedInformation": "Shows how provisional answer keys and candidate response sheets are organized for quick reference.",
+    "importantDates": {
+      "Provisional Key Release": "26 Nov 2026 (Demo)"
+    },
+    "howToApply": [
+      "Sign in with Roll Number and Date of Birth to compare set-wise questions against provisional keys."
+    ],
+    "importantLinks": [
+      { "label": "Provisional Answer Key Link (Demo Placeholder)", "url": "#", "isDemo": true }
+    ],
+    "sourceName": "INSARFO Demo Dataset",
+    "officialSourceUrl": "#",
+    "accuracyNotes": "Demo record.",
+    "tags": ["answer key", "teaching", "graduate", "12th pass", "demo"]
+  }
+]
