@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INSARFO — India's Information & Opportunity Portal</title>
+  <meta name="description" content="Find Information. Discover Opportunities. Move Forward. Centralized portal for Indian government recruitment, exam results, admit cards, schemes, scholarships, and study resources." />
+  <link rel="canonical" href="./index.html" />
+  <meta property="og:title" content="INSARFO — India's Information & Opportunity Portal" />
+  <meta property="og:description" content="Discover verified Indian recruitment notifications, exam updates, schemes, and educational resources." />
+  <meta property="og:type" content="website" />
+
+  <!-- Theme Pre-Hydration (Prevents FOUC) -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('insarfo_theme') || 'system';
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (saved === 'system' && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0f172a',
+              slate: '#1e293b',
+              blue: '#1d4ed8',
+              accent: '#2563eb'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="./assets/css/custom.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Top Trust & Demo Notice Bar -->
+  <div class="bg-slate-900 text-slate-300 text-xs border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">DEMO PORTAL</span>
+        <span class="truncate">INSARFO is an independent information platform and is not affiliated with any government authority.</span>
+      </div>
+      <div class="hidden md:flex items-center gap-4 text-slate-400">
+        <a href="./pages/about.html" class="hover:text-white transition">About</a>
+        <a href="./pages/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+        <a href="./pages/contact.html" class="hover:text-white transition">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Compact Header -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="./index.html" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-700 to-slate-900 flex items-center justify-center text-white font-black text-lg shadow-sm">
+          <i class="fa-solid fa-compass"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">INSARFO</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800">IN</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Find Information. Discover Opportunities. Move Forward.</p>
+        </div>
+      </a>
+
+      <!-- Quick Live Search Bar -->
+      <div class="flex-1 max-w-xl relative hidden md:block">
+        <form action="./search.html" method="GET" class="relative">
+          <input
+            type="search"
+            name="q"
+            id="header-search-input"
+            autocomplete="off"
+            placeholder="Search jobs, results, admit cards, schemes, states..."
+            class="w-full pl-9 pr-20 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+          />
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1 text-xs font-semibold rounded bg-blue-700 hover:bg-blue-800 text-white transition">
+            Search
+          </button>
+        </form>
+        <div id="header-search-suggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg shadow-xl z-50 max-h-80 overflow-y-auto"></div>
+      </div>
+
+      <!-- Header Utility Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="./search.html" aria-label="Search" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i class="fa-solid fa-magnifying-glass text-sm"></i>
+        </a>
+
+        <!-- Bookmarks Drawer Trigger -->
+        <button id="open-bookmarks-btn" type="button" class="relative p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Saved Bookmarks">
+          <i class="fa-regular fa-bookmark text-sm"></i>
+          <span id="bookmark-count-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Theme Selector (Light / Dark / System) -->
+        <div class="relative">
+          <button id="theme-toggle-btn" type="button" class="flex items-center gap-1.5 px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Switch Theme">
+            <i id="theme-active-icon" class="fa-solid fa-circle-half-stroke"></i>
+            <span id="theme-active-label" class="hidden sm:inline">System</span>
+          </button>
+          <div id="theme-dropdown" class="hidden absolute right-0 mt-1.5 w-36 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg py-1 z-50 text-xs">
+            <button data-theme-choice="light" class="w-full px-3 py-2 text-left flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-800"><i class="fa-solid fa-sun text-amber-500 w-4"></i> Light</button>
+            <button data-theme-choice="dark" class="w-full px-3 py-2 text-left flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-800"><i class="fa-solid fa-moon text-blue-400 w-4"></i> Dark</button>
+            <button data-theme-choice="system" class="w-full px-3 py-2 text-left flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-800"><i class="fa-solid fa-desktop text-slate-400 w-4"></i> System</button>
+          </div>
+        </div>
+
+        <a href="./pages/about.html" class="hidden lg:inline-flex px-2.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400">About</a>
+        <a href="./pages/contact.html" class="hidden lg:inline-flex px-2.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400">Contact</a>
+      </div>
+    </div>
+
+    <!-- AGS ADS: Header Compact Ad Placement -->
+    <!-- AGS_AD_PLACEMENT: header -->
+    <div id="ags-ad-header" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pb-2"></div>
+  </header>
+
+  <!-- Sticky Category Navigation -->
+  <nav aria-label="Primary Navigation" class="sticky top-0 z-40 bg-slate-900 dark:bg-slate-900/95 backdrop-blur border-b border-slate-800 text-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-2 sm:px-6">
+      <div id="primary-nav-list" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5 text-xs font-semibold whitespace-nowrap">
+        <a href="./index.html" data-nav="home" class="nav-link active px-3 py-1.5 rounded-md bg-blue-700 text-white">Home</a>
+        <a href="./category.html?cat=jobs" data-nav="jobs" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800 transition">Latest Jobs</a>
+        <a href="./category.html?cat=results" data-nav="results" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800 transition">Results</a>
+        <a href="./category.html?cat=admit-cards" data-nav="admit-cards" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800 transition">Admit Cards</a>
+        <a href="./category.html?cat=answer-keys" data-nav="answer-keys" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800 transition">Answer Keys</a>
+        <a href="./category.html?cat=syllabus" data-nav="syllabus" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800 transition">Syllabus</a>
+        <a href="./category.html?cat=admissions" data-nav="admissions" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800 transition">Admission</a>
+        <a href="./category.html?cat=scholarships" data-nav="scholarships" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800 transition">Scholarships</a>
+        <a href="./category.html?cat=schemes" data-nav="schemes" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800 transition">Schemes</a>
+        <a href="./category.html?cat=blog" data-nav="blog" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800 transition">Blog</a>
+        <a href="./category.html?cat=resources" data-nav="resources" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800 transition">Resources</a>
+        <div class="relative inline-block">
+          <button id="nav-more-btn" type="button" class="px-3 py-1.5 rounded-md hover:bg-slate-800 transition flex items-center gap-1">
+            More <i class="fa-solid fa-chevron-down text-[10px]"></i>
+          </button>
+          <div id="nav-more-menu" class="hidden fixed sm:absolute right-4 sm:right-0 mt-1.5 w-52 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-lg shadow-xl py-1.5 z-50 text-xs">
+            <a href="./category.html?cat=trending" class="block px-3.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Trending Information</a>
+            <a href="./search.html" class="block px-3.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Advanced Search & Filters</a>
+            <div class="my-1 border-t border-slate-200 dark:border-slate-800"></div>
+            <a href="./pages/about.html" class="block px-3.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">About INSARFO</a>
+            <a href="./pages/privacy.html" class="block px-3.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Privacy Policy</a>
+            <a href="./pages/disclaimer.html" class="block px-3.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Editorial Disclaimer</a>
+            <a href="./pages/contact.html" class="block px-3.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- AGS ADS: Navigation Bottom Ad Placement -->
+  <!-- AGS_AD_PLACEMENT: navigation -->
+  <div id="ags-ad-navigation" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pt-3"></div>
+
+  <!-- Main Portal Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-6">
+
+    <!-- Quick Highlights Strip (Top 4 Highlighted Cards) -->
+    <section aria-label="Featured Highlights" id="featured-highlights-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <!-- Dynamically hydrated by app.js -->
+    </section>
+
+    <!-- SECTION A: Latest Notifications Feed -->
+    <section aria-labelledby="sec-a-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xs overflow-hidden">
+      <div class="px-4 py-2.5 bg-slate-100/80 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <h2 id="sec-a-heading" class="text-sm font-bold uppercase tracking-wide text-slate-900 dark:text-white">Latest Notifications & Live Updates</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <select id="latest-notif-filter" aria-label="Filter notifications by category" class="px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs">
+            <option value="all">All Categories</option>
+            <option value="jobs">Recruitment</option>
+            <option value="results">Results</option>
+            <option value="admit-cards">Admit Cards</option>
+            <option value="answer-keys">Answer Keys</option>
+            <option value="admissions">Admissions</option>
+            <option value="scholarships">Scholarships</option>
+            <option value="schemes">Govt Schemes</option>
+          </select>
+          <a href="./search.html" class="text-blue-700 dark:text-blue-400 font-semibold hover:underline">Explore All &rarr;</a>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase text-slate-500 dark:text-slate-400 bg-slate-50/50 dark:bg-slate-900">
+              <th class="py-2.5 px-4 font-semibold">Notification Title</th>
+              <th class="py-2.5 px-3 font-semibold hidden sm:table-cell">Category</th>
+              <th class="py-2.5 px-3 font-semibold hidden md:table-cell">Published</th>
+              <th class="py-2.5 px-3 font-semibold">Status</th>
+              <th class="py-2.5 px-4 font-semibold text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="latest-notifications-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+            <!-- Dynamically hydrated -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- AGS ADS: Homepage Featured Ad Placement -->
+    <!-- AGS_AD_PLACEMENT: homepage -->
+    <div id="ags-ad-homepage" class="hidden"></div>
+
+    <!-- SECTION B: Main Information Dashboard (8 Core Columns) -->
+    <section aria-labelledby="sec-b-heading" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 id="sec-b-heading" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Main Information Dashboard</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Structured updates across major recruitment, examination, and welfare verticals</p>
+        </div>
+        <a href="./search.html" class="text-xs font-semibold text-blue-700 dark:text-blue-400 hover:underline">Filter Dashboard &rarr;</a>
+      </div>
+      <div id="main-dashboard-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 8 Category Boxes dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- SECTION C: Upcoming Opportunities & Deadlines -->
+    <section aria-labelledby="sec-c-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-regular fa-calendar-check text-amber-600 dark:text-amber-400"></i>
+          <h2 id="sec-c-heading" class="text-base font-bold text-slate-900 dark:text-white">Upcoming Opportunities & Key Deadlines</h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs" id="upcoming-tabs">
+          <button data-upcoming="all" class="upcoming-tab active px-2.5 py-1 rounded bg-blue-700 text-white font-semibold">All Dates</button>
+          <button data-upcoming="deadline" class="upcoming-tab px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">Application Deadlines</button>
+          <button data-upcoming="exam" class="upcoming-tab px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">Upcoming Exams</button>
+          <button data-upcoming="result" class="upcoming-tab px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">Expected Results</button>
+        </div>
+      </div>
+      <div id="upcoming-opportunities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- SECTION D: State & Union Territory Information Discovery -->
+    <section aria-labelledby="sec-d-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 id="sec-d-heading" class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <i class="fa-solid fa-location-dot text-blue-600"></i> State & Union Territory Discovery
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Select any Indian State or UT to explore regional recruitment, schemes, and board notifications</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="text" id="state-quick-filter" placeholder="Filter state/UT..." class="px-2.5 py-1 text-xs rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-600" />
+        </div>
+      </div>
+      <div id="states-ut-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-1.5 text-xs">
+        <!-- All 28 States + 8 UTs rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- SECTION E: Education & Career Qualification Hub -->
+    <section aria-labelledby="sec-e-heading" class="space-y-3">
+      <div>
+        <h2 id="sec-e-heading" class="text-base font-bold text-slate-900 dark:text-white">Opportunities by Qualification</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Direct discovery filtered by minimum educational eligibility</p>
+      </div>
+      <div id="qualification-hub-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- SECTION F & G: Blog Knowledge Hub + Study Resources -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <!-- Section F: Blog & Information Hub (2 cols) -->
+      <section aria-labelledby="sec-f-heading" class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+          <h2 id="sec-f-heading" class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <i class="fa-solid fa-newspaper text-blue-600"></i> Blog, Guides & Knowledge Hub
+          </h2>
+          <a href="./category.html?cat=blog" class="text-xs font-semibold text-blue-700 dark:text-blue-400 hover:underline">All Articles &rarr;</a>
+        </div>
+        <div id="homepage-articles-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Dynamically rendered -->
+        </div>
+      </section>
+
+      <!-- Section G: Resources & Study Materials (1 col) -->
+      <section aria-labelledby="sec-g-heading" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+          <h2 id="sec-g-heading" class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <i class="fa-solid fa-book-open text-emerald-600"></i> Study Resources
+          </h2>
+          <a href="./category.html?cat=resources" class="text-xs font-semibold text-blue-700 dark:text-blue-400 hover:underline">Library &rarr;</a>
+        </div>
+        <div id="homepage-resources-list" class="space-y-2.5">
+          <!-- Dynamically rendered -->
+        </div>
+        <!-- AGS ADS: Resources Section Ad Placement -->
+        <!-- AGS_AD_PLACEMENT: resources -->
+        <div id="ags-ad-resources" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800"></div>
+      </section>
+    </div>
+
+    <!-- Recently Viewed Strip (Populated from LocalStorage if non-empty) -->
+    <section id="recently-viewed-section" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+      <div class="flex items-center justify-between mb-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Recently Viewed on This Device</h3>
+        <button id="clear-recent-btn" type="button" class="text-xs text-slate-400 hover:text-red-500">Clear History</button>
+      </div>
+      <div id="recently-viewed-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+    </section>
+
+  </main>
+
+  <!-- Bookmarks Slide-over Modal -->
+  <div id="bookmarks-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex justify-end">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-bookmark text-blue-600"></i> Saved Bookmarks</h3>
+        <button id="close-bookmarks-btn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="bookmarks-modal-body" class="flex-1 overflow-y-auto p-4 space-y-2.5 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top-btn" type="button" aria-label="Back to Top" class="hidden fixed bottom-5 left-5 z-40 w-9 h-9 rounded-full bg-slate-900 dark:bg-blue-700 text-white shadow-lg flex items-center justify-center hover:scale-105 transition">
+    <i class="fa-solid fa-arrow-up text-xs"></i>
+  </button>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-xs">
+        <div class="space-y-2">
+          <div class="text-base font-extrabold text-white flex items-center gap-2">
+            <i class="fa-solid fa-compass text-blue-500"></i> INSARFO
+          </div>
+          <p class="text-slate-400 leading-relaxed">India's Information & Opportunity Portal. Find Information. Discover Opportunities. Move Forward.</p>
+          <p class="text-[11px] text-amber-300/90 bg-amber-950/40 border border-amber-800/50 rounded p-2">
+            Disclaimer: INSARFO is an independent information platform and is not affiliated with any government department or authority. Always verify details on official portals.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-white uppercase tracking-wider mb-2.5">Core Sections</h4>
+          <ul class="space-y-1.5 text-slate-400">
+            <li><a href="./category.html?cat=jobs" class="hover:text-white">Latest Recruitment</a></li>
+            <li><a href="./category.html?cat=results" class="hover:text-white">Examination Results</a></li>
+            <li><a href="./category.html?cat=admit-cards" class="hover:text-white">Admit Cards</a></li>
+            <li><a href="./category.html?cat=answer-keys" class="hover:text-white">Answer Keys</a></li>
+            <li><a href="./category.html?cat=schemes" class="hover:text-white">Government Schemes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white uppercase tracking-wider mb-2.5">Education & Knowledge</h4>
+          <ul class="space-y-1.5 text-slate-400">
+            <li><a href="./category.html?cat=admissions" class="hover:text-white">University & Board Admissions</a></li>
+            <li><a href="./category.html?cat=scholarships" class="hover:text-white">National & State Scholarships</a></li>
+            <li><a href="./category.html?cat=blog" class="hover:text-white">Articles & Career Guides</a></li>
+            <li><a href="./category.html?cat=resources" class="hover:text-white">E-Books & Previous Papers</a></li>
+            <li><a href="./search.html" class="hover:text-white">Advanced Search Engine</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white uppercase tracking-wider mb-2.5">Platform & Policies</h4>
+          <ul class="space-y-1.5 text-slate-400">
+            <li><a href="./pages/about.html" class="hover:text-white">About INSARFO</a></li>
+            <li><a href="./pages/contact.html" class="hover:text-white">Contact & Corrections</a></li>
+            <li><a href="./pages/privacy.html" class="hover:text-white">Privacy Policy</a></li>
+            <li><a href="./pages/disclaimer.html" class="hover:text-white">Information Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-6 pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span>&copy; 2026 INSARFO Portal. All rights reserved. Sample records are labeled DEMO DATA.</span>
+        <span>Static Architecture • GitHub Pages Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AGS Ads Configuration & App Entry -->
+  <script src="./ads/ads-data.js"></script>
+  <script src="./ads/ads.js"></script>
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
