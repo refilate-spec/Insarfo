@@ -1,0 +1,38 @@
+[
+  {
+    "id": "pm-kisan-update-2026",
+    "title": "DEMO DATA: Farmer Direct Benefit & e-KYC Status Verification Overview (pm-kisan-update-2026)",
+    "category": "schemes",
+    "categoryLabel": "Government Schemes",
+    "subCategory": "Government Schemes",
+    "templateType": "quick-info",
+    "isDemo": true,
+    "featured": false,
+    "importantUpdate": true,
+    "trending": true,
+    "state": "All India",
+    "department": "Agriculture & Rural Welfare Information (Demo)",
+    "qualification": ["10th Pass"],
+    "status": "Active",
+    "publishedDate": "2026-11-27",
+    "lastUpdatedDate": "2026-11-28",
+    "lastVerifiedDate": "2026-11-28",
+    "shortDescription": "Sample scheme entry demonstrating permanent post slug routing (view.html?id=pm-kisan-update-2026) and beneficiary status steps.",
+    "detailedInformation": "Summarizes standard beneficiary verification steps such as e-KYC completion, land record alignment, and DBT bank account linking.",
+    "importantDates": {
+      "Scheme Status": "Active (Demo Entry)",
+      "Last Verified": "28 Nov 2026"
+    },
+    "howToApply": [
+      "Visit the official scheme portal and open 'Know Your Status' or 'e-KYC'.",
+      "Enter registration number / Aadhaar-linked mobile OTP to inspect installment status."
+    ],
+    "importantLinks": [
+      { "label": "Official Scheme Portal (Demo Placeholder)", "url": "#", "isDemo": true }
+    ],
+    "sourceName": "INSARFO Demo Dataset",
+    "officialSourceUrl": "#",
+    "accuracyNotes": "Demo entry for testing permanent URLs and scheme layouts.",
+    "tags": ["scheme", "pm kisan", "farmer", "kyc", "demo"]
+  }
+]
