@@ -1,0 +1,47 @@
+[
+  {
+    "id": "demo-railway-technician-admit-2026",
+    "title": "DEMO DATA: Technical & Apprentice CBT Exam City Slip & Hall Ticket Schedule",
+    "category": "admit-cards",
+    "categoryLabel": "Admit Cards",
+    "subCategory": "Exam City",
+    "templateType": "quick-info",
+    "isDemo": true,
+    "featured": true,
+    "importantUpdate": false,
+    "trending": true,
+    "state": "All India",
+    "department": "Railway Recruitment Board (Demo)",
+    "qualification": ["ITI", "Diploma"],
+    "status": "Application Open",
+    "publishedDate": "2026-11-29",
+    "lastUpdatedDate": "2026-11-29",
+    "lastVerifiedDate": "2026-11-29",
+    "examDate": "2026-12-22",
+    "shortDescription": "Sample hall ticket entry for ITI and Diploma technical applicants with exam day checklist.",
+    "detailedInformation": "Demonstrates admit card layout including exam city intimation, reporting time guidance, and required ID proofs.",
+    "importantDates": {
+      "Exam City Slip": "Available (Demo)",
+      "CBT Exam Date": "22 Dec 2026 (Demo)"
+    },
+    "eligibility": {
+      "Qualification": "ITI / Diploma in relevant trade"
+    },
+    "requiredDocuments": [
+      "Printed Hall Ticket / Admit Card",
+      "Original Valid Photo ID",
+      "Two Passport Photographs"
+    ],
+    "howToApply": [
+      "Visit the regional exam portal and enter Application ID and Date of Birth.",
+      "Verify exam center address, shift timing, and instructions carefully."
+    ],
+    "importantLinks": [
+      { "label": "Admit Card Download Portal (Demo Placeholder)", "url": "#", "isDemo": true }
+    ],
+    "sourceName": "INSARFO Demo Dataset",
+    "officialSourceUrl": "#",
+    "accuracyNotes": "Demo record for UI & filter testing.",
+    "tags": ["admit card", "iti", "diploma", "railway", "exam city", "demo"]
+  }
+]
