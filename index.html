@@ -50,20 +50,48 @@
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
 
-  <!-- Top Trust & Demo Notice Bar -->
-  <div class="bg-slate-900 text-slate-300 text-xs border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">DEMO PORTAL</span>
-        <span class="truncate">INSARFO is an independent information platform and is not affiliated with any government authority.</span>
-      </div>
-      <div class="hidden md:flex items-center gap-4 text-slate-400">
-        <a href="./pages/about.html" class="hover:text-white transition">About</a>
-        <a href="./pages/disclaimer.html" class="hover:text-white transition">Disclaimer</a>
-        <a href="./pages/contact.html" class="hover:text-white transition">Contact</a>
-      </div>
-    </div>
+  <!-- INSARFO Premium Trust Notice Bar --><div class="w-full bg-slate-950 border-b border-slate-800/80 overflow-hidden">  <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6"><div class="min-h-[36px] py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+
+  <!-- Trust Notice -->
+  <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+
+    <!-- Demo Badge -->
+    <span class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-amber-400/10 border border-amber-400/20 text-amber-400 text-[9px] font-extrabold tracking-wider uppercase">
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+      DEMO PORTAL
+    </span>
+
+    <!-- Disclaimer -->
+    <p class="min-w-0 text-[10px] sm:text-[11px] leading-relaxed text-slate-400">
+      INSARFO is an independent information platform and is not affiliated with any government authority.
+    </p>
+
   </div>
+
+  <!-- Quick Links -->
+  <nav class="flex items-center gap-4 pl-0.5 sm:pl-4 sm:shrink-0 text-[10px] font-medium text-slate-400">
+
+    <a href="./pages/about.html"
+       class="hover:text-amber-400 transition-colors duration-200">
+      About
+    </a>
+
+    <a href="./pages/disclaimer.html"
+       class="hover:text-amber-400 transition-colors duration-200">
+      Disclaimer
+    </a>
+
+    <a href="./pages/contact.html"
+       class="hover:text-amber-400 transition-colors duration-200">
+      Contact
+    </a>
+
+  </nav>
+
+</div>
+
+  </div>
+</div>
 
   <!-- Main Compact Header -->
   <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
