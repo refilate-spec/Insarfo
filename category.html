@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category Explorer — INSARFO</title>
+  <meta name="description" content="Browse categorized Indian government recruitment notifications, exam updates, schemes, scholarships, articles, and resources on INSARFO." />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('insarfo_theme') || 'system';
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (saved === 'system' && prefersDark)) document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="./assets/css/custom.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+
+  <!-- Header -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-700 to-slate-900 flex items-center justify-center text-white font-black">
+          <i class="fa-solid fa-compass"></i>
+        </div>
+        <span class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">INSARFO</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="./search.html" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i class="fa-solid fa-magnifying-glass mr-1"></i> Search
+        </a>
+        <button id="open-bookmarks-btn" type="button" class="relative p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+          <i class="fa-regular fa-bookmark"></i>
+          <span id="bookmark-count-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button id="theme-toggle-btn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+          <i id="theme-active-icon" class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+      </div>
+    </div>
+    <!-- AGS_AD_PLACEMENT: header -->
+    <div id="ags-ad-header" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pb-2"></div>
+  </header>
+
+  <!-- Sticky Navigation -->
+  <nav class="sticky top-0 z-40 bg-slate-900 text-slate-200 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-2 sm:px-6">
+      <div id="primary-nav-list" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5 text-xs font-semibold whitespace-nowrap">
+        <a href="./index.html" data-nav="home" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800">Home</a>
+        <a href="./category.html?cat=jobs" data-nav="jobs" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800">Latest Jobs</a>
+        <a href="./category.html?cat=results" data-nav="results" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800">Results</a>
+        <a href="./category.html?cat=admit-cards" data-nav="admit-cards" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800">Admit Cards</a>
+        <a href="./category.html?cat=answer-keys" data-nav="answer-keys" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800">Answer Keys</a>
+        <a href="./category.html?cat=syllabus" data-nav="syllabus" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800">Syllabus</a>
+        <a href="./category.html?cat=admissions" data-nav="admissions" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800">Admission</a>
+        <a href="./category.html?cat=scholarships" data-nav="scholarships" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800">Scholarships</a>
+        <a href="./category.html?cat=schemes" data-nav="schemes" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800">Schemes</a>
+        <a href="./category.html?cat=blog" data-nav="blog" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800">Blog</a>
+        <a href="./category.html?cat=resources" data-nav="resources" class="nav-link px-3 py-1.5 rounded-md hover:bg-slate-800">Resources</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- AGS_AD_PLACEMENT: navigation -->
+  <div id="ags-ad-navigation" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pt-3"></div>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumb" id="category-breadcrumbs" class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 flex-wrap"></nav>
+
+    <!-- Category Hero Header -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span id="category-badge" class="px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">CATEGORY</span>
+          <span id="category-total-count" class="text-xs text-slate-500">0 records</span>
+        </div>
+        <h1 id="category-page-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Loading Category...</h1>
+        <p id="category-page-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
+      </div>
+      <!-- Subcategory / State / Qualification Inline Filter -->
+      <div class="flex flex-wrap gap-2 text-xs">
+        <select id="cat-filter-state" class="px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+          <option value="">All States / India</option>
+        </select>
+        <select id="cat-filter-status" class="px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+          <option value="">All Statuses</option>
+          <option value="Application Open">Application Open</option>
+          <option value="Upcoming">Upcoming</option>
+          <option value="Result Declared">Result Declared</option>
+          <option value="Active">Active</option>
+          <option value="Last Date Passed">Last Date Passed</option>
+        </select>
+        <select id="cat-sort-by" class="px-2.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+          <option value="latest">Latest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="title">Title (A-Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Main Layout: Results + Sidebar -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
+      <div class="lg:col-span-3 space-y-4">
+        <div id="category-items-container" class="space-y-3"></div>
+        <div id="category-pagination" class="flex items-center justify-center gap-2 pt-2"></div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="space-y-4">
+        <!-- AGS_AD_PLACEMENT: sidebar -->
+        <div id="ags-ad-sidebar" class="hidden"></div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">All Categories</h3>
+          <ul id="sidebar-category-links" class="space-y-1.5 text-xs"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="bookmarks-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex justify-end">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 h-full p-4 flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <h3 class="font-bold">Saved Bookmarks</h3>
+        <button id="close-bookmarks-btn" class="p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="bookmarks-modal-body" class="flex-1 overflow-y-auto py-3 space-y-2 text-sm"></div>
+    </div>
+  </div>
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
+
+  <script src="./ads/ads-data.js"></script>
+  <script src="./ads/ads.js"></script>
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
