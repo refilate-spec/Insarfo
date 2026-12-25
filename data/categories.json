@@ -1,0 +1,90 @@
+{
+  "groups": [
+    {
+      "group": "GOVERNMENT INFORMATION",
+      "items": ["Central Government", "State Government", "Government Schemes", "Public Services", "Important Notifications", "Government Rules & Updates"]
+    },
+    {
+      "group": "RECRUITMENT",
+      "items": ["Latest Jobs", "Central Jobs", "State Jobs", "Railway Jobs", "Banking Jobs", "Defence Jobs", "Police Jobs", "Teaching Jobs", "Department-wise Jobs"]
+    },
+    {
+      "group": "EXAMINATION",
+      "items": ["Results", "Admit Cards", "Answer Keys", "Exam City", "Exam Calendar", "Syllabus", "Cut Off", "Merit Lists"]
+    },
+    {
+      "group": "EDUCATION",
+      "items": ["Admissions", "University Updates", "Board Updates", "Scholarships", "Entrance Examinations", "Courses", "Previous Year Papers"]
+    },
+    {
+      "group": "BLOG & ARTICLES",
+      "items": ["Latest Articles", "Trending Information", "Technology & AI", "Business & Finance", "Science & Facts", "General Knowledge", "History & Culture", "Digital India", "Career Guidance", "Detailed Guides", "Research & Analysis"]
+    },
+    {
+      "group": "RESOURCES",
+      "items": ["E-Books", "PDF Notes", "Study Materials", "Practice Sets", "Digital Guides", "Educational Resources"]
+    }
+  ],
+  "flatCategories": {
+    "jobs": {
+      "group": "RECRUITMENT",
+      "title": "Latest Jobs & Recruitment",
+      "description": "Central, State, Railway, Banking, Defence, Police, and Teaching recruitment notifications."
+    },
+    "results": {
+      "group": "EXAMINATION",
+      "title": "Examination Results & Merit Lists",
+      "description": "Declared results, scorecards, cut-off marks, and merit lists across India."
+    },
+    "admit-cards": {
+      "group": "EXAMINATION",
+      "title": "Admit Cards & Exam City Intimation",
+      "description": "Hall tickets, exam city slips, and shift schedules for upcoming examinations."
+    },
+    "answer-keys": {
+      "group": "EXAMINATION",
+      "title": "Official & Provisional Answer Keys",
+      "description": "Response sheets, answer keys, and objection window notifications."
+    },
+    "syllabus": {
+      "group": "EXAMINATION",
+      "title": "Exam Syllabus & Pattern",
+      "description": "Subject-wise syllabus breakdowns, marking schemes, and exam calendars."
+    },
+    "admissions": {
+      "group": "EDUCATION",
+      "title": "Admissions & Counselling",
+      "description": "University admissions, board updates, entrance exams, and counselling schedules."
+    },
+    "scholarships": {
+      "group": "EDUCATION",
+      "title": "Scholarships & Fellowships",
+      "description": "Merit-cum-means scholarships, state student aid, and higher education fellowships."
+    },
+    "schemes": {
+      "group": "GOVERNMENT INFORMATION",
+      "title": "Government Schemes & Public Services",
+      "description": "Central and state welfare schemes, citizen services, and policy updates."
+    },
+    "updates": {
+      "group": "GOVERNMENT INFORMATION",
+      "title": "Important Updates & Notices",
+      "description": "High-priority notices, deadline extensions, and public circulars."
+    },
+    "blog": {
+      "group": "BLOG & ARTICLES",
+      "title": "Blog, Guides & Knowledge Hub",
+      "description": "Career guidance, exam preparation strategies, digital literacy, and analysis."
+    },
+    "trending": {
+      "group": "BLOG & ARTICLES",
+      "title": "Trending Information",
+      "description": "Most-explored updates, active application windows, and key announcements."
+    },
+    "resources": {
+      "group": "RESOURCES",
+      "title": "Study Resources, E-Books & Papers",
+      "description": "Previous year papers, practice sets, notes, and structured learning guides."
+    }
+  }
+}
