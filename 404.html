@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found (404) — INSARFO</title>
+  <script>
+    // GitHub Pages SPA/Clean-URL Fallback Router
+    (function () {
+      const path = window.location.pathname;
+      const match = path.match(/\/post\/([a-zA-Z0-9-_]+)\/?$/);
+      if (match && match[1]) {
+        const base = path.substring(0, path.indexOf('/post/'));
+        window.location.replace(base + '/view.html?id=' + encodeURIComponent(match[1]));
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex items-center justify-center p-4">
+  <div class="max-w-md w-full bg-white border border-slate-200 rounded-2xl p-6 text-center shadow-sm space-y-4">
+    <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-red-50 text-red-600 font-black text-xl">404</div>
+    <h1 class="text-xl font-extrabold text-slate-900">Information Record or Page Not Found</h1>
+    <p class="text-sm text-slate-600">The requested URL may have moved, expired, or been entered incorrectly.</p>
+    <div class="flex flex-col sm:flex-row gap-2 justify-center pt-2">
+      <a href="./index.html" id="home-fallback-link" class="px-4 py-2 rounded-lg bg-blue-700 text-white text-xs font-semibold hover:bg-blue-800">Return to Homepage</a>
+      <a href="./search.html" id="search-fallback-link" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">Search Portal</a>
+    </div>
+  </div>
+  <script>
+    // Adjust relative links if 404 triggered from a nested path
+    (function () {
+      const depth = window.location.pathname.split('/').length - 2;
+      if (depth > 1) {
+        document.getElementById('home-fallback-link').href = '../index.html';
+        document.getElementById('search-fallback-link').href = '../search.html';
+      }
+    })();
+  </script>
+</body>
+</html>
