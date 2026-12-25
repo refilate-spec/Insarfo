@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notification & Information Details — INSARFO</title>
+  <meta name="description" content="Detailed verified information, eligibility, important dates, official sources, and guides on INSARFO." />
+  <link id="dynamic-canonical" rel="canonical" href="./view.html" />
+  <meta id="og-title" property="og:title" content="INSARFO Information Detail" />
+  <meta id="og-description" property="og:description" content="Explore structured information on INSARFO." />
+  <meta property="og:type" content="article" />
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem('insarfo_theme') || 'system';
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (saved === 'system' && prefersDark)) document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="./assets/css/custom.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+
+  <!-- Reading Progress Bar (Active on Long-Form Articles) -->
+  <div id="reading-progress-bar" class="fixed top-0 left-0 h-1 bg-blue-600 z-50 transition-all duration-75" style="width: 0%"></div>
+
+  <!-- Header -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2 shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-700 to-slate-900 flex items-center justify-center text-white font-black">
+          <i class="fa-solid fa-compass"></i>
+        </div>
+        <span class="text-lg font-extrabold text-slate-900 dark:text-white">INSARFO</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="./search.html" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+        <button id="open-bookmarks-btn" type="button" class="relative p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+          <i class="fa-regular fa-bookmark"></i>
+          <span id="bookmark-count-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button id="theme-toggle-btn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs">
+          <i id="theme-active-icon" class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+      </div>
+    </div>
+    <!-- AGS_AD_PLACEMENT: header -->
+    <div id="ags-ad-header" class="hidden max-w-7xl mx-auto px-3 sm:px-6 pb-2"></div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumb" id="post-breadcrumbs" class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 flex-wrap"></nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Primary Post Column (8 cols) -->
+      <article class="lg:col-span-8 space-y-5">
+        <!-- AGS_AD_PLACEMENT: articleTop -->
+        <div id="ags-ad-articleTop" class="hidden"></div>
+
+        <!-- Post Content Container (Hydrated by post-renderer.js with Quick Info or Detailed Article Template) -->
+        <div id="post-detail-container">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-center text-sm text-slate-500">
+            <i class="fa-solid fa-spinner fa-spin mr-2"></i> Loading verified record...
+          </div>
+        </div>
+
+        <!-- AGS_AD_PLACEMENT: articleMiddle -->
+        <div id="ags-ad-articleMiddle" class="hidden"></div>
+
+        <!-- Share & Bookmark Action Bar -->
+        <div id="post-share-bar" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Share & Save Permanent Link</span>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button data-share="whatsapp" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center gap-1.5"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+            <button data-share="telegram" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold flex items-center gap-1.5"><i class="fa-brands fa-telegram"></i> Telegram</button>
+            <button data-share="facebook" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold flex items-center gap-1.5"><i class="fa-brands fa-facebook"></i> Facebook</button>
+            <button data-share="native" id="native-share-btn" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold flex items-center gap-1.5"><i class="fa-solid fa-share-nodes"></i> Share</button>
+            <button data-share="copy" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold flex items-center gap-1.5"><i class="fa-regular fa-copy"></i> Copy Link</button>
+            <button id="post-bookmark-btn" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-semibold flex items-center gap-1.5"><i class="fa-regular fa-bookmark"></i> Bookmark</button>
+          </div>
+        </div>
+
+        <!-- AGS_AD_PLACEMENT: articleBottom -->
+        <div id="ags-ad-articleBottom" class="hidden"></div>
+
+        <!-- Related Posts -->
+        <section id="related-posts-section" class="hidden space-y-3">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Related Information & Opportunities</h2>
+          <div id="related-posts-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </section>
+      </article>
+
+      <!-- Sidebar Column (4 cols) -->
+      <aside class="lg:col-span-4 space-y-4">
+        <!-- Dynamic Table of Contents (Visible for Detailed Articles) -->
+        <div id="article-toc-card" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Table of Contents</h3>
+          <ul id="article-toc-list" class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300"></ul>
+        </div>
+
+        <!-- AGS_AD_PLACEMENT: sidebar -->
+        <div id="ags-ad-sidebar" class="hidden"></div>
+
+        <!-- Trust & Verification Box -->
+        <div class="bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/60 rounded-xl p-4 text-xs space-y-2">
+          <div class="font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-halved"></i> Verification Notice
+          </div>
+          <p class="text-amber-800 dark:text-amber-200/80 leading-relaxed">
+            INSARFO compiles public notifications for informational discovery. Always cross-check dates, fees, and eligibility on the official authority website linked inside each post.
+          </p>
+        </div>
+
+        <!-- Latest Updates Mini-Feed -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Latest Updates</h3>
+          <div id="sidebar-latest-posts" class="space-y-2.5 text-xs"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Bookmarks Modal -->
+  <div id="bookmarks-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex justify-end">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 h-full p-4 flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+        <h3 class="font-bold">Saved Bookmarks</h3>
+        <button id="close-bookmarks-btn" class="p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="bookmarks-modal-body" class="flex-1 overflow-y-auto py-3 space-y-2 text-sm"></div>
+    </div>
+  </div>
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
+  <button id="back-to-top-btn" type="button" class="hidden fixed bottom-5 left-5 z-40 w-9 h-9 rounded-full bg-slate-900 dark:bg-blue-700 text-white shadow-lg flex items-center justify-center">
+    <i class="fa-solid fa-arrow-up text-xs"></i>
+  </button>
+
+  <script src="./ads/ads-data.js"></script>
+  <script src="./ads/ads.js"></script>
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
