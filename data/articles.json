@@ -1,0 +1,44 @@
+[
+  {
+    "id": "demo-career-roadmap-after-12th-india",
+    "title": "DEMO GUIDE: Structured Career & Exam Planning After 12th in India",
+    "category": "blog",
+    "categoryLabel": "Blog & Articles",
+    "subCategory": "Career Guidance",
+    "templateType": "article",
+    "isDemo": true,
+    "featured": false,
+    "importantUpdate": false,
+    "trending": true,
+    "state": "All India",
+    "department": "INSARFO Editorial Desk",
+    "qualification": ["12th Pass"],
+    "status": "Active",
+    "publishedDate": "2026-11-21",
+    "lastUpdatedDate": "2026-11-21",
+    "lastVerifiedDate": "2026-11-21",
+    "readTime": "5 min read",
+    "shortDescription": "A long-form guide featuring a Table of Contents, reading progress indicator, and structured steps for students after 12th.",
+    "detailedInformation": "Choosing a career path after completing Class 12 requires balancing long-term aptitude, academic streams, entrance timelines, and skill readiness.",
+    "sections": [
+      {
+        "heading": "1. Evaluate Stream & Core Strengths",
+        "content": "Before filling multiple applications, review your comfort with quantitative reasoning, technical subjects, commerce/finance, or humanities and public policy.",
+        "bullets": [
+          "List subjects you enjoy studying consistently without external pressure.",
+          "Compare degree durations, entrance exam schedules, and practical skill requirements."
+        ]
+      },
+      {
+        "heading": "2. Track Official Notification Calendars",
+        "content": "Maintain a single calendar of application opening dates, admit card releases, and document readiness so last-minute portal congestion does not cause missed opportunities.",
+        "bullets": [
+          "Keep scanned copies of certificates and identity proofs organized.",
+          "Verify eligibility rules directly from official prospectuses."
+        ]
+      }
+    ],
+    "sourceName": "INSARFO Editorial Guide (Demo)",
+    "tags": ["12th pass", "career guidance", "article", "guide", "demo"]
+  }
+]
