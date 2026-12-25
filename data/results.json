@@ -1,0 +1,80 @@
+[
+  {
+    "id": "demo-up-board-result-2026",
+    "title": "DEMO DATA: Secondary & Senior Secondary Examination Result & Marksheet Verification Guide",
+    "category": "results",
+    "categoryLabel": "Results",
+    "subCategory": "Board Updates",
+    "templateType": "quick-info",
+    "isDemo": true,
+    "featured": true,
+    "importantUpdate": true,
+    "trending": true,
+    "state": "Uttar Pradesh",
+    "department": "State Secondary Education Board (Demo)",
+    "qualification": ["10th Pass", "12th Pass"],
+    "status": "Result Declared",
+    "publishedDate": "2026-11-30",
+    "lastUpdatedDate": "2026-12-01",
+    "lastVerifiedDate": "2026-12-01",
+    "shortDescription": "Sample result announcement demonstrating status badges, roll-number instructions, and scorecard checks.",
+    "detailedInformation": "Shows how declared examination results are presented with clear instructions for checking roll numbers, school codes, and provisional marksheets.",
+    "importantDates": {
+      "Result Status": "Declared (Demo Entry)",
+      "Published on INSARFO": "30 Nov 2026"
+    },
+    "eligibility": {
+      "Applicable Candidates": "Registered Class 10 and Class 12 examinees"
+    },
+    "howToApply": [
+      "Open the official board result portal link.",
+      "Select examination year and class (High School / Intermediate).",
+      "Enter Roll Number and security captcha to view the provisional marksheet."
+    ],
+    "importantLinks": [
+      { "label": "Board Result Portal (Demo Placeholder)", "url": "#", "isDemo": true }
+    ],
+    "sourceName": "INSARFO Demo Dataset",
+    "officialSourceUrl": "#",
+    "accuracyNotes": "Sample demo entry; verify live results strictly on official board websites.",
+    "tags": ["result", "10th pass", "12th pass", "uttar pradesh", "board", "demo"]
+  },
+  {
+    "id": "demo-banking-clerk-result-2026",
+    "title": "DEMO DATA: Public Sector Clerical Cadre Phase-I Scorecard & Cut-Off Notice",
+    "category": "results",
+    "categoryLabel": "Results",
+    "subCategory": "Merit Lists",
+    "templateType": "quick-info",
+    "isDemo": true,
+    "featured": false,
+    "importantUpdate": false,
+    "trending": false,
+    "state": "All India",
+    "department": "Banking Recruitment Body (Demo)",
+    "qualification": ["Graduate"],
+    "status": "Result Awaited",
+    "publishedDate": "2026-11-20",
+    "lastUpdatedDate": "2026-11-22",
+    "lastVerifiedDate": "2026-11-22",
+    "shortDescription": "Sample banking result entry showing 'Result Awaited' amber status styling and graduate eligibility.",
+    "detailedInformation": "Illustrates how INSARFO tracks pending scorecards and category-wise cut-off releases.",
+    "importantDates": {
+      "Preliminary Exam": "Completed",
+      "Scorecard Status": "Result Awaited (Demo)"
+    },
+    "eligibility": {
+      "Minimum Qualification": "Graduate in any discipline"
+    },
+    "howToApply": [
+      "Log in with Registration Number / Roll Number and Date of Birth / Password once active."
+    ],
+    "importantLinks": [
+      { "label": "Official Scorecard Link (Demo Placeholder)", "url": "#", "isDemo": true }
+    ],
+    "sourceName": "INSARFO Demo Dataset",
+    "officialSourceUrl": "#",
+    "accuracyNotes": "Sample demo data.",
+    "tags": ["banking", "result", "graduate", "cut off", "demo"]
+  }
+]
