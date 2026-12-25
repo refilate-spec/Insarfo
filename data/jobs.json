@@ -1,0 +1,119 @@
+[
+  {
+    "id": "demo-ssc-gd-2026",
+    "title": "DEMO DATA: Constable (GD) Multi-Force Recruitment Cycle — Eligibility & Schedule Overview",
+    "category": "jobs",
+    "categoryLabel": "Latest Jobs",
+    "subCategory": "Central Jobs",
+    "templateType": "quick-info",
+    "isDemo": true,
+    "featured": true,
+    "importantUpdate": true,
+    "trending": true,
+    "state": "All India",
+    "department": "Central Recruitment Board (Demo)",
+    "qualification": ["10th Pass"],
+    "status": "Application Open",
+    "publishedDate": "2026-11-28",
+    "lastUpdatedDate": "2026-12-02",
+    "lastVerifiedDate": "2026-12-02",
+    "lastDate": "2026-12-28",
+    "examDate": "2027-02-15",
+    "shortDescription": "Sample recruitment entry demonstrating structured dates, fees, 10th-pass eligibility, and selection stages.",
+    "detailedInformation": "This sample record illustrates how INSARFO structures central recruitment notices with clear eligibility tables, application windows, and verification notes.",
+    "importantDates": {
+      "Notification Release": "28 Nov 2026 (Demo)",
+      "Online Application Start": "29 Nov 2026",
+      "Application Deadline": "28 Dec 2026",
+      "Computer-Based Exam": "Feb 2027 (Tentative)"
+    },
+    "applicationFee": {
+      "General / OBC": "₹100 (Sample Figure)",
+      "SC / ST / Women / Ex-Servicemen": "Exempted / ₹0 (Sample)",
+      "Payment Mode": "Online UPI / Net Banking / Card"
+    },
+    "eligibility": {
+      "Minimum Qualification": "10th Pass (Matriculation) from a recognized board",
+      "Age Limit": "18 to 23 years (age relaxation rules apply as per category)",
+      "Nationality": "Citizen of India"
+    },
+    "selectionProcess": [
+      "Computer-Based Examination (CBE)",
+      "Physical Efficiency Test (PET) & Physical Standard Test (PST)",
+      "Document Verification & Medical Examination"
+    ],
+    "requiredDocuments": [
+      "10th Marksheet & Certificate",
+      "Valid Photo ID (Aadhaar / Voter ID)",
+      "Category / Domicile Certificate (if applicable)",
+      "Recent Passport-Size Photograph & Signature"
+    ],
+    "howToApply": [
+      "Visit the official recruitment portal listed below during the active window.",
+      "Complete one-time registration and fill out the online application form.",
+      "Upload documents, pay applicable fee, and download the final confirmation receipt."
+    ],
+    "importantLinks": [
+      { "label": "Official Recruitment Portal (Demo Placeholder)", "url": "#", "isDemo": true },
+      { "label": "Detailed Notification PDF (Demo Placeholder)", "url": "#", "isDemo": true }
+    ],
+    "sourceName": "INSARFO Demo Dataset (Sample Recruitment Entry)",
+    "officialSourceUrl": "#",
+    "accuracyNotes": "Marked as DEMO DATA for portal testing. Replace with verified official notification URLs in production.",
+    "tags": ["10th pass", "central jobs", "constable", "recruitment", "demo"]
+  },
+  {
+    "id": "demo-up-police-si-2026",
+    "title": "DEMO DATA: State Sub-Inspector & Platoon Commander Notification — Sample State Job Entry",
+    "category": "jobs",
+    "categoryLabel": "Latest Jobs",
+    "subCategory": "State Jobs",
+    "templateType": "quick-info",
+    "isDemo": true,
+    "featured": false,
+    "importantUpdate": false,
+    "trending": true,
+    "state": "Uttar Pradesh",
+    "department": "State Police Recruitment Board (Demo)",
+    "qualification": ["Graduate"],
+    "status": "Upcoming",
+    "publishedDate": "2026-11-24",
+    "lastUpdatedDate": "2026-11-25",
+    "lastVerifiedDate": "2026-11-25",
+    "lastDate": "2027-01-10",
+    "shortDescription": "Sample state-level graduate recruitment entry filtered under Uttar Pradesh and Graduate categories.",
+    "detailedInformation": "Demonstrates how state-specific recruitment notices appear when users select Uttar Pradesh in the State Discovery Grid or Graduate in Qualification filters.",
+    "importantDates": {
+      "Portal Notice": "24 Nov 2026 (Demo)",
+      "Registration Window": "Mid-Dec 2026 to 10 Jan 2027"
+    },
+    "applicationFee": {
+      "All Categories": "₹400 (Sample Figure)"
+    },
+    "eligibility": {
+      "Minimum Qualification": "Bachelor's Degree (Graduate) from a recognized university",
+      "Age Limit": "21 to 28 years (as per state norms)"
+    },
+    "selectionProcess": [
+      "Written Objective Examination",
+      "Document Verification & Physical Standard Test",
+      "Physical Efficiency Test & Final Merit"
+    ],
+    "requiredDocuments": [
+      "Graduation Degree / Marksheets",
+      "Domicile & Category Certificates",
+      "Identity Proof"
+    ],
+    "howToApply": [
+      "Read the full state notification once published on the official board portal.",
+      "Submit online application before the closing date."
+    ],
+    "importantLinks": [
+      { "label": "State Board Portal (Demo Placeholder)", "url": "#", "isDemo": true }
+    ],
+    "sourceName": "INSARFO Demo Dataset",
+    "officialSourceUrl": "#",
+    "accuracyNotes": "Sample placeholder record for demonstration purposes.",
+    "tags": ["uttar pradesh", "graduate", "police", "state jobs", "demo"]
+  }
+]
